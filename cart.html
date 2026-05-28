@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrinho - Bella Massa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-orange-50 min-h-screen font-sans text-gray-900">
+
+  <header class="bg-gradient-to-r from-red-700 to-orange-500 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div>
+        <h1 class="text-4xl font-extrabold">Bella Massa</h1>
+        <p class="opacity-90">Seu carrinho de pedidos 🍕</p>
+      </div>
+
+      <a
+        href="index.html"
+        class="bg-white text-red-700 px-5 py-3 rounded-2xl font-bold hover:scale-105 transition"
+      >
+        Voltar ao Cardápio
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-16">
+
+    <div class="bg-white rounded-3xl shadow-xl p-8">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-4xl font-bold text-red-700">
+          Seu Carrinho
+        </h2>
+
+        <span
+          id="total-items"
+          class="bg-orange-100 text-orange-700 px-5 py-2 rounded-2xl font-bold"
+        >
+          0 itens
+        </span>
+      </div>
+
+      <div id="cart-items" class="space-y-5">
+        <div class="text-center py-16 text-gray-500 text-xl">
+          Seu carrinho está vazio 🍕
+        </div>
+      </div>
+
+      <div class="border-t mt-10 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <p class="text-gray-500 text-lg">Valor Total</p>
+          <h3 id="total-price" class="text-5xl font-extrabold text-red-700">
+            R$ 0,00
+          </h3>
+        </div>
+
+        <button
+          onclick="finishOrder()"
+          class="bg-red-600 hover:bg-red-700 text-white px-10 py-5 rounded-2xl text-xl font-bold shadow-lg transition hover:scale-105"
+        >
+          Finalizar Pedido
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('bellaMassaCart')) || [];
+
+    function renderCart() {
+      const cartItems = document.getElementById('cart-items');
+      const totalItems = document.getElementById('total-items');
+      const totalPrice = document.getElementById('total-price');
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="text-center py-16 text-gray-500 text-xl">
+            Seu carrinho está vazio 🍕
+          </div>
+        `;
+
+        totalItems.innerText = '0 itens';
+        totalPrice.innerText = 'R$ 0,00';
+        return;
+      }
+
+      cartItems.innerHTML = '';
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const price = parseFloat(item.price.replace(',', '.'));
+        total += price;
+
+        cartItems.innerHTML += `
+          <div class="bg-orange-50 rounded-3xl p-6 flex items-center justify-between">
+            <div>
+              <h4 class="text-2xl font-bold">${item.name}</h4>
+              <p class="text-gray-600 mt-1">Pizza artesanal Bella Massa</p>
+            </div>
+
+            <div class="flex items-center gap-6">
+              <span class="text-2xl font-bold text-red-700">
+                R$ ${item.price}
+              </span>
+
+              <button
+                onclick="removeItem(${index})"
+                class="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-2xl font-bold"
+              >
+                Remover
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      totalItems.innerText = `${cart.length} itens`;
+      totalPrice.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('bellaMassaCart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function finishOrder() {
+      if (cart.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+      }
+
+      let message = '🍕 Pedido Bella Massa%0A%0A';
+
+      cart.forEach(item => {
+        message += `${item.name} - R$ ${item.price}%0A`;
+      });
+
+      window.open(
+        'https://wa.me/5588998043740?text=' + message,
+        '_blank'
+      );
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

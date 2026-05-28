@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Massa Ultra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-white font-sans overflow-x-hidden">
+
+<!-- WhatsApp Floating -->
+<a href="https://wa.me/5588998043740" target="_blank"
+class="fixed bottom-5 right-5 bg-green-500 p-4 rounded-full shadow-2xl z-50 hover:scale-110 transition">
+  💬
+</a>
+
+<!-- Header -->
+<header class="fixed top-0 w-full bg-black/70 backdrop-blur-lg z-40 border-b border-white/10">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+    <h1 class="text-3xl font-extrabold text-orange-400">Bella Massa</h1>
+
+    <div class="flex gap-3 items-center">
+      <button onclick="toggleDark()" class="bg-white/10 px-4 py-2 rounded-xl hover:bg-white/20 transition">
+        🌙
+      </button>
+
+      <a href="cart.html" class="bg-orange-500 px-5 py-2 rounded-2xl font-bold hover:bg-orange-600 transition">
+        🛒 Carrinho <span id="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="relative h-screen flex items-center justify-center text-center px-6">
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1600&auto=format&fit=crop"
+  class="absolute inset-0 w-full h-full object-cover opacity-40">
+
+  <div class="relative z-10 max-w-4xl">
+    <h2 class="text-6xl md:text-7xl font-extrabold leading-tight">
+      A pizza perfeita existe 🍕
+    </h2>
+
+    <p class="mt-6 text-xl text-gray-300">
+      Delivery profissional inspirado no iFood.
+    </p>
+
+    <div class="mt-8 flex gap-4 justify-center flex-wrap">
+      <button onclick="scrollMenu()" class="bg-orange-500 hover:bg-orange-600 px-8 py-4 rounded-2xl font-bold text-lg transition hover:scale-105">
+        Pedir Agora
+      </button>
+
+      <button class="bg-white/10 border border-white/20 px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition">
+        ⭐ 4.9 Avaliações
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Search -->
+<section class="max-w-7xl mx-auto px-6 mt-10">
+  <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+    <input id="search"
+    onkeyup="searchPizza()"
+    placeholder="Pesquisar pizza..."
+    class="w-full bg-transparent outline-none text-xl">
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="max-w-7xl mx-auto px-6 mt-10 flex gap-4 overflow-auto pb-4">
+  <button onclick="filterCategory('pizza')" class="bg-orange-500 px-6 py-3 rounded-2xl font-bold">🍕 Tradicionais</button>
+  <button onclick="filterCategory('queijo')" class="bg-white/10 px-6 py-3 rounded-2xl">🧀 Queijos</button>
+  <button onclick="filterCategory('especial')" class="bg-white/10 px-6 py-3 rounded-2xl">🔥 Especiais</button>
+  <button onclick="filterCategory('bebida')" class="bg-white/10 px-6 py-3 rounded-2xl">🥤 Bebidas</button>
+  <button onclick="filterCategory('doce')" class="bg-white/10 px-6 py-3 rounded-2xl">🍫 Doces</button>
+</section>
+
+<!-- Menu -->
+<section id="menu" class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+  <div class="pizza-card pizza bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:scale-105 transition duration-300">
+    <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=1200&auto=format&fit=crop"
+    class="w-full h-64 object-cover">
+
+    <div class="p-6">
+      <div class="flex justify-between items-center">
+        <h3 class="pizza-name text-3xl font-bold">Margherita</h3>
+        <span class="text-orange-400 font-bold text-2xl">R$ 39,90</span>
+      </div>
+
+      <p class="mt-3 text-gray-400">Molho artesanal e muito queijo.</p>
+
+      <div class="flex items-center gap-4 mt-6">
+        <button onclick="decrease(this)" class="bg-white/10 px-4 py-2 rounded-xl">-</button>
+        <span class="quantity text-xl">1</span>
+        <button onclick="increase(this)" class="bg-white/10 px-4 py-2 rounded-xl">+</button>
+      </div>
+
+      <button onclick="addToCart('Margherita','39,90')"
+      class="mt-6 w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-2xl font-bold text-lg transition">
+        Adicionar
+      </button>
+    </div>
+  </div>
+
+  <div class="pizza-card pizza bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:scale-105 transition duration-300">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop"
+    class="w-full h-64 object-cover">
+
+    <div class="p-6">
+      <div class="flex justify-between items-center">
+        <h3 class="pizza-name text-3xl font-bold">Calabresa</h3>
+        <span class="text-orange-400 font-bold text-2xl">R$ 44,90</span>
+      </div>
+
+      <p class="mt-3 text-gray-400">Calabresa premium com cebola roxa.</p>
+
+      <div class="flex items-center gap-4 mt-6">
+        <button onclick="decrease(this)" class="bg-white/10 px-4 py-2 rounded-xl">-</button>
+        <span class="quantity text-xl">1</span>
+        <button onclick="increase(this)" class="bg-white/10 px-4 py-2 rounded-xl">+</button>
+      </div>
+
+      <button onclick="addToCart('Calabresa','44,90')"
+      class="mt-6 w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-2xl font-bold text-lg transition">
+        Adicionar
+      </button>
+    </div>
+  </div>
+
+  <div class="pizza-card queijo bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:scale-105 transition duration-300">
+    <img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?q=80&w=1200&auto=format&fit=crop"
+    class="w-full h-64 object-cover">
+
+    <div class="p-6">
+      <div class="flex justify-between items-center">
+        <h3 class="pizza-name text-3xl font-bold">Quatro Queijos</h3>
+        <span class="text-orange-400 font-bold text-2xl">R$ 52,90</span>
+      </div>
+
+      <p class="mt-3 text-gray-400">Mussarela, parmesão e provolone.</p>
+
+      <button onclick="addToCart('Quatro Queijos','52,90')"
+      class="mt-6 w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-2xl font-bold text-lg transition">
+        Adicionar
+      </button>
+    </div>
+  </div>
+
+  <div class="pizza-card especial bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:scale-105 transition duration-300">
+    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=1200&auto=format&fit=crop"
+    class="w-full h-64 object-cover">
+
+    <div class="p-6">
+      <div class="flex justify-between items-center">
+        <h3 class="pizza-name text-3xl font-bold">Pepperoni Especial</h3>
+        <span class="text-orange-400 font-bold text-2xl">R$ 59,90</span>
+      </div>
+
+      <p class="mt-3 text-gray-400">Pepperoni premium com borda recheada.</p>
+
+      <button onclick="addToCart('Pepperoni Especial','59,90')"
+      class="mt-6 w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-2xl font-bold text-lg transition">
+        Adicionar
+      </button>
+    </div>
+  </div>
+
+  <div class="pizza-card bebida bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:scale-105 transition duration-300">
+  <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?q=80&w=1200&auto=format&fit=crop"
+class="w-full h-64 object-cover">
+
+  <div class="p-6">
+    <div class="flex justify-between items-center">
+      <h3 class="pizza-name text-3xl font-bold">Coca-Cola 350ml</h3>
+      <span class="text-orange-400 font-bold text-2xl">R$ 4,50</span>
+    </div>
+
+    <p class="mt-3 text-gray-400">Coca-Cola gelada 350ml.</p>
+
+    <button onclick="addToCart('Coca-Cola 350ml','4,50')"
+    class="mt-6 w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-2xl font-bold text-lg transition">
+      Adicionar
+    </button>
+  </div>
+</div>
+
+</section>
+
+<!-- Reviews -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <h2 class="text-5xl font-extrabold text-center mb-14">Avaliações</h2>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+      <p class="text-yellow-400 text-2xl">★★★★★</p>
+      <p class="mt-4 text-gray-300">Melhor pizza de Mossoró!</p>
+      <h4 class="mt-4 font-bold">Carlos</h4>
+    </div>
+
+    <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+      <p class="text-yellow-400 text-2xl">★★★★★</p>
+      <p class="mt-4 text-gray-300">Entrega muito rápida.</p>
+      <h4 class="mt-4 font-bold">Amanda</h4>
+    </div>
+
+    <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+      <p class="text-yellow-400 text-2xl">★★★★★</p>
+      <p class="mt-4 text-gray-300">Parece aplicativo profissional.</p>
+      <h4 class="mt-4 font-bold">João</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="max-w-7xl mx-auto px-6 pb-20">
+  <div class="rounded-3xl overflow-hidden border border-white/10">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126636.80605787567!2d-37.4306457!3d-5.1893825"
+      width="100%"
+      height="400"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 py-10 text-center text-gray-400">
+  © 2026 Bella Massa — Delivery Premium 🍕
+</footer>
+
+<!-- Toast -->
+<div id="toast"
+class="fixed top-5 right-5 bg-green-500 px-6 py-4 rounded-2xl font-bold opacity-0 transition-all duration-300 z-50">
+  Pizza adicionada 🍕
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('bellaMassaCart')) || [];
+document.getElementById('cart-count').innerText = cart.length;
+
+function addToCart(name, price){
+  cart.push({name,price});
+
+  localStorage.setItem('bellaMassaCart', JSON.stringify(cart));
+
+  document.getElementById('cart-count').innerText = cart.length;
+
+  const toast = document.getElementById('toast');
+  toast.innerText = name + ' adicionada 🍕';
+
+  toast.classList.remove('opacity-0');
+
+  setTimeout(()=>{
+    toast.classList.add('opacity-0');
+  },2000);
+}
+
+function increase(btn){
+  let quantity = btn.parentElement.querySelector('.quantity');
+  quantity.innerText = parseInt(quantity.innerText)+1;
+}
+
+function decrease(btn){
+  let quantity = btn.parentElement.querySelector('.quantity');
+
+  if(parseInt(quantity.innerText)>1){
+    quantity.innerText = parseInt(quantity.innerText)-1;
+  }
+}
+
+function scrollMenu(){
+  document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+}
+
+function searchPizza(){
+  let input = document.getElementById('search').value.toLowerCase();
+  let cards = document.querySelectorAll('.pizza-card');
+
+  cards.forEach(card=>{
+    let title = card.querySelector('.pizza-name').innerText.toLowerCase();
+
+    if(title.includes(input)){
+      card.style.display='block';
+    }else{
+      card.style.display='none';
+    }
+  });
+}
+
+function toggleDark(){
+  document.body.classList.toggle('bg-white');
+  document.body.classList.toggle('text-black');
+}
+
+function filterCategory(category){
+  let cards = document.querySelectorAll('.pizza-card');
+
+  cards.forEach(card=>{
+    if(card.classList.contains(category)){
+      card.style.display='block';
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
